@@ -1,0 +1,107 @@
+// ====================================
+// SEARCH
+// ====================================
+
+document.getElementById("search")
+.addEventListener("input", renderProducts);
+
+// ====================================
+// WISHLIST BUTTONS
+// ====================================
+
+productGrid.addEventListener("click", event => {
+
+  const button = event.target.closest("[data-wishlist]");
+
+  if (!button) return;
+
+  const id = Number(button.dataset.wishlist);
+
+  if (wishlist.has(id)) {
+    wishlist.delete(id);
+  } else {
+    wishlist.add(id);
+  }
+
+  renderProducts();
+
+});
+
+// ====================================
+// SHOW WISHLIST
+// ====================================
+
+document.getElementById("wishlist-filter")
+.addEventListener("click", () => {
+
+  wishlistOnly = !wishlistOnly;
+
+  document.getElementById("wishlist-filter").textContent =
+    wishlistOnly ? "♥" : "♡";
+
+  selectedCategory = "All";
+
+  document.querySelectorAll(".category-btn")
+    .forEach(btn => {
+      btn.classList.toggle(
+        "active",
+        btn.dataset.category === "All"
+      );
+    });
+
+  renderProducts();
+
+});
+
+// ====================================
+// MOBILE MENU
+// ====================================
+
+document.getElementById("menu-toggle")
+.addEventListener("click", () => {
+
+  document.getElementById("navigation")
+    .classList.toggle("open");
+
+});
+
+document.querySelectorAll("#navigation a")
+.forEach(link => {
+
+  link.addEventListener("click", () => {
+    document.getElementById("navigation")
+      .classList.remove("open");
+  });
+
+});
+
+// ====================================
+// NEWSLETTER DEMO
+// ====================================
+
+document.getElementById("newsletter-form")
+.addEventListener("submit", event => {
+
+  event.preventDefault();
+
+  document.getElementById("newsletter-message")
+    .textContent =
+    "Thanks for your interest! Newsletter signup is a demo.";
+
+  event.target.reset();
+
+});
+
+// ====================================
+// INITIALIZE
+// ====================================
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+renderProducts();
+
+</script>
+
+</body>
+</html>
